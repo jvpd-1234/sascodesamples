@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_macrosample",
+  "source_file": "macrosample.sas",
+  "source_blob_sha": "8da7604da1b710e4fdc4b56f2d368d62abdb7a06",
+  "source_commit": "0cff252a35f3624067951d1d27cfc5dee1c1cfed",
+  "notes": "SYMGET/macro-variable exercise-week example, run as written"
+}

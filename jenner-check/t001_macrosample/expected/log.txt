@@ -1,0 +1,108 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          %LET ok=yes;
+4
+5          DATA example_1a ; LENGTH check2 $5;
+6
+7          check1 = SYMGET('ok') ;
+8
+9          check2 = SYMGET('ok') ;
+10
+11         check3 = "&ok";
+12
+13         check4 = SYMGET('ok') ;
+14
+15         LENGTH check4 $3 ; RUN;
+WARNING: Length of character variable check4 has already been set.
+         Use the LENGTH statement as the very first statement in the DATA STEP to declare the length of a character variable.
+
+NOTE: The data set WORK.EXAMPLE_1A has 1 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16
+17
+18         * Duration of exercise each day of week;
+19
+20         %LET time1=2.0;
+21
+22         %LET time2=1.0;
+23
+24         %LET time3=0.5;
+25
+26         %LET time4=0.6;
+27
+28         %LET time5=0.2;
+29
+30         %LET time6=1.0;
+31
+32         %LET time7=1.2;
+33
+34         * Exercise planned for each day of week ;
+35
+36         %let sport1 =bike;
+37
+38         %let sport2 =walk;
+39
+40         %let sport3 =jog;
+41
+42         %let sport4 =stretch;
+43
+44         %let sport5 =bike;
+45
+46         %let sport6 =swim;
+47
+48         %let sport7 =walk;
+49
+50         %LET hard=650; %LET moderate=375; %LET easy=240;
+51
+52         DATA eachday
+53         wholeweek
+54         (KEEP = calsofar timesofar RENAME = (calsofar=calperweek timesofar=hrsperweek));
+55         DO day = 1 TO 7;
+56         LENGTH sport intensity $8 ;
+57         sport = SYMGET('sport'||LEFT(day)) ;
+58         IF sport IN ('bike','swim','jog') THEN intensity = 'hard';
+59         ELSE IF sport IN ('walk','dance') THEN intensity = 'moderate' ;
+60         ELSE IF sport IN ('stretch','golf') THEN intensity = 'easy' ;
+61         put sport intensity day;
+62         cal_num = INPUT(SYMGET(intensity),4.) ;
+63         time = INPUT(SYMGET('time'||LEFT(day)),6.1) ;
+64         totalcal = time*cal_num ;
+65         calsofar = SUM(calsofar, totalcal) ;
+66         timesofar = SUM(timesofar, time) ;
+67         RETAIN calsofar timesofar ;
+68         OUTPUT eachday ;
+69         IF DAY = 7 THEN OUTPUT wholeweek ;
+70         END;
+71         RUN;
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      57:30   63:34
+bike hard 1
+walk moderate 2
+jog hard 3
+stretch easy 4
+bike hard 5
+swim hard 6
+walk moderate 7
+
+NOTE: The data set WORK.EACHDAY has 7 observations and 8 variables.
+NOTE: The data set WORK.WHOLEWEEK has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72
+73         proc print;
+74         run;
+
+NOTE: There were 1 observations read from the data set WORK.WHOLEWEEK.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

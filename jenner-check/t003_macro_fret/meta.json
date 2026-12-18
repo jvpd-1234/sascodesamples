@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_macro_fret",
+  "source_file": "frequency.sas",
+  "source_blob_sha": "fd5aada35999fe6b92772f58347f66a17329f17b",
+  "source_commit": "0cff252a35f3624067951d1d27cfc5dee1c1cfed",
+  "notes": "FRET macro as written plus a caller on sashelp.class"
+}

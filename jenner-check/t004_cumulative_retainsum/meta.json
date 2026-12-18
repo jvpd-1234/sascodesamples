@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_cumulative_retainsum",
+  "source_file": "cumulative_total_retainsum.sas",
+  "source_blob_sha": "26162841a588f8d0fc3fa6ecff969e7736e1e663",
+  "source_commit": "0cff252a35f3624067951d1d27cfc5dee1c1cfed",
+  "notes": "RETAIN cumulative sums by PARAMCD; mock cttrind12 input (7 rows) added, closing RUN added"
+}

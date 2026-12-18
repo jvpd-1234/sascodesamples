@@ -1,0 +1,64 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          libname adamdata (work);
+NOTE: Libref ADAMDATA was successfully assigned as follows:
+      Levels:           1
+      Engine(1):        PARQUET
+      Physical Name(1): /tmp/work/r_484b4f3861f343f9b7371bf0070cf034/work/cb198b05-5209-4c53-b468-ea4e4f36de73
+4
+5          data adamdata.TRIND1;
+6            length USUBJID $4 PARCAT1 PARCAT2 $10 ORGAN AVISIT AREGION AEVAL $20;
+7            input USUBJID $ TRTSDT :date9. PARCAT1 $ PARCAT2 $ AEVAL $ AREGION $ ADT :date9. AVISITN AVAL ORGAN $ ;
+8            AVISIT=cats('Visit ',AVISITN);
+9            format TRTSDT ADT date9.;
+10           datalines;
+16         ;
+17         run;
+
+NOTE: The data set ADAMDATA.TRIND1 has 5 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+18
+19          Proc SQL;
+20           Create table work.SUMLD_3a as
+21           Select distinct
+22               USUBJID
+23             , TRTSDT
+24             , PARCAT1
+25             , "DERIVED" as PARCAT2 /* same as paracat2=derived*/
+26             , AEVAL
+27             , AREGION
+28             , "SUMLD3" as PARAMCD
+29             , "Sum of Lesion Diameters (mm) Base = Baseline without Lymph Nodes" as PARAM
+30             , adt as odt /*same as odt =adt */
+31             , max(ADT) as ADT format=date9. /* max date across visit*/
+32             , calculated ADT - TRTSDT + (calculated ADT >= TRTSDT) as ADY /* calculate ady within the date */
+33             , AVISIT
+34             , AVISITN
+35             , sum(AVAL) as AVAL
+36           From adamdata.TRIND1 /*12788 and 30 vars*/
+37           Where PARCAT1 = "TARGET" and PARCAT2 = "LESIONS" and index(ORGAN,"LYMPH NODE") = 0 /*subsets to 6303*/
+38           Group by USUBJID, AEVAL, AREGION, AVISITN
+39           ;
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.SUMLD_3A created, with 5 rows and 14 columns.
+40         Quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+41
+42         proc print data=work.SUMLD_3a;
+43         run;
+
+NOTE: There were 5 observations read from the data set WORK.SUMLD_3A.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

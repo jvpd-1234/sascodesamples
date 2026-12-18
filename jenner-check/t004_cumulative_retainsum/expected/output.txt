@@ -1,0 +1,12 @@
+                                                   The Jenner System               06:48 Friday, December 18, 2026     1
+
+          Obs    usubjid    AEVAL    AREGION    PARAMCD    AVISITN    CUM    aval    CUM3    AVALT    counter
+
+           1       S01       INV      BODY       SUMLD        1        4      20       4       20        1
+           2       S01       INV      BODY       SUMLD        2        5      25       9       45        2
+           3       S01       INV      BRAIN      SUMLD        1        2      10       2       10        1
+           4       S01       INV      BRAIN      SUMLD        2        3      12       5       22        2
+           5       S01       INV      BRAIN      SUMLD        3        1       9       6       31        3
+           6       S02       INV      BRAIN      SUMLD        1        1       7       1        7        1
+           7       S02       INV      BRAIN      SUMLD        2        2       8       3       15        2
+
