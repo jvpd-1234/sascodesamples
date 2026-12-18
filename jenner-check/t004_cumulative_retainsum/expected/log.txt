@@ -1,0 +1,53 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data cttrind12;
+4            input usubjid $ AEVAL $ AREGION $ PARAMCD $ AVISITN CUM aval;
+5            datalines;
+13         ;
+14         run;
+
+NOTE: The data set WORK.CTTRIND12 has 7 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15
+16
+17         DATA  cttrind1;
+18         SET  cttrind12;
+19         by  usubjid AEVAL AREGION  PARAMCD AVISITN ;
+20          RETAIN CUM3 AVALT;
+21
+22           IF FIRST.parAMCD THEN CUM3=CUM ;
+23           ELSE CUM3= CUM3 + CUM ;* cum3  + CUM2  ;
+24
+25
+26           IF FIRST.parAMCD THEN avalt=aval ;
+27           ELSE avalt= avalt + aval;* cum3  + CUM2  ;
+28
+29          retain counter;
+30
+31          if first.parAMCD then counter = 1;
+32          else counter = counter + 1;
+33
+34         run;
+
+NOTE: There were 7 observations read from the data set WORK.CTTRIND12.
+NOTE: The data set WORK.CTTRIND1 has 7 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+35
+36         proc print data=cttrind1;
+37         run;
+
+NOTE: There were 7 observations read from the data set WORK.CTTRIND1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

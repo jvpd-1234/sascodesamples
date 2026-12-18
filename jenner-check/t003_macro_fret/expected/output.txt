@@ -1,0 +1,18 @@
+                                                 FRET on sashelp.class             06:48 Friday, December 18, 2026     1
+
+                                                   The FREQ Procedure
+
+                                          Gender    Age in years    Frequency
+                                          -----------------------------------
+                                          F         11                      2
+                                          F         12                      2
+                                          F         13                      2
+                                          F         14                      2
+                                          F         15                      1
+                                          M         11                      1
+                                          M         12                      2
+                                          M         13                      2
+                                          M         14                      2
+                                          M         15                      2
+                                          M         16                      1
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_nestedloop",
+  "source_file": "nestedloop.sas",
+  "source_blob_sha": "289f54395ed46f26aa236ad6d1b7f023b964c225",
+  "source_commit": "0cff252a35f3624067951d1d27cfc5dee1c1cfed",
+  "notes": "two-dimensional array product table (RANUNI seed 1234), run as written"
+}

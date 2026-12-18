@@ -1,0 +1,26 @@
+                                                   The Jenner System               06:48 Friday, December 18, 2026     1
+
+   Obs    USUBJID       TRTSDT    PARCAT1    PARCAT2    AEVAL    AREGION    PARAMCD
+
+    1       S01      01JAN2020    TARGET     DERIVED     INV      BRAIN     SUMLD3
+    2       S01      01JAN2020    TARGET     DERIVED     INV      BRAIN     SUMLD3
+    3       S01      01JAN2020    TARGET     DERIVED     INV      BRAIN     SUMLD3
+    4       S01      01JAN2020    TARGET     DERIVED     INV      BRAIN     SUMLD3
+    5       S02      05JAN2020    TARGET     DERIVED     INV      BODY      SUMLD3
+
+   Obs    PARAM                                                                     odt          ADT    ADY    AVISIT
+
+    1     Sum of Lesion Diameters (mm) Base = Baseline without Lymph Nodes    10JAN2020    12JAN2020     12    Visit1
+    2     Sum of Lesion Diameters (mm) Base = Baseline without Lymph Nodes    12JAN2020    12JAN2020     12    Visit1
+    3     Sum of Lesion Diameters (mm) Base = Baseline without Lymph Nodes    10FEB2020    11FEB2020     42    Visit2
+    4     Sum of Lesion Diameters (mm) Base = Baseline without Lymph Nodes    11FEB2020    11FEB2020     42    Visit2
+    5     Sum of Lesion Diameters (mm) Base = Baseline without Lymph Nodes    15JAN2020    15JAN2020     11    Visit1
+
+   Obs    AVISITN    AVAL
+
+    1        1        15
+    2        1        15
+    3        2        12
+    4        2        12
+    5        1         7
+

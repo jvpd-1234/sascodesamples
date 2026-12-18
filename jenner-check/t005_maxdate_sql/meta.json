@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_maxdate_sql",
+  "source_file": "maxdatewithincolumn",
+  "source_blob_sha": "a3c4714c5d2d46e9400f0493b770d67f2c10a104",
+  "source_commit": "0cff252a35f3624067951d1d27cfc5dee1c1cfed",
+  "notes": "PROC SQL max-date-within-column query as written; mock adamdata.TRIND1 (5 rows) added"
+}
